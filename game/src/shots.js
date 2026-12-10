@@ -53,9 +53,9 @@ const PRESETS = {
       }
     });
     state.chickens = [
-      { x: 960, y: 470, tx: null, ty: null, egg: true, wait: 2, dir: 1 },
-      { x: 1080, y: 520, tx: null, ty: null, egg: true, wait: 3, dir: -1 },
-      { x: 1010, y: 560, tx: null, ty: null, egg: false, wait: 4, dir: 1 },
+      { x: 760, y: 540, tx: null, ty: null, egg: true, wait: 2, dir: 1 },
+      { x: 880, y: 562, tx: null, ty: null, egg: true, wait: 3, dir: -1 },
+      { x: 820, y: 522, tx: null, ty: null, egg: false, wait: 4, dir: 1 },
     ];
     placeFarmer(state, 3, 1, 'sickle', 1);
     state.farmer.swing = 0.9;
@@ -86,7 +86,8 @@ const PRESETS = {
       }
     }
     state.chickens = [
-      { x: 950, y: 480, tx: null, ty: null, egg: true, wait: 2, dir: -1 },
+      { x: 800, y: 545, tx: null, ty: null, egg: true, wait: 2, dir: -1 },
+      { x: 905, y: 560, tx: null, ty: null, egg: false, wait: 3, dir: 1 },
     ];
     placeFarmer(state, 4, 2, 'sickle', -1);
   },
@@ -111,7 +112,7 @@ const PRESETS = {
       for (let c = 0; c < FIELD_COLS; c++) setPlot(state, c, r, c % 2 === 0, null, 0, false);
     }
     state.chickens = [
-      { x: 1000, y: 490, tx: null, ty: null, egg: false, wait: 2, dir: 1 },
+      { x: 820, y: 545, tx: null, ty: null, egg: true, wait: 2, dir: 1 },
     ];
     state.shopOpen = true;
     placeFarmer(state, 2, 1, 'water', 1);
@@ -144,8 +145,8 @@ const PRESETS = {
       }
     });
     state.chickens = [
-      { x: 980, y: 470, tx: null, ty: null, egg: true, wait: 2, dir: 1 },
-      { x: 1090, y: 530, tx: null, ty: null, egg: false, wait: 3, dir: -1 },
+      { x: 790, y: 542, tx: null, ty: null, egg: true, wait: 2, dir: 1 },
+      { x: 900, y: 562, tx: null, ty: null, egg: false, wait: 3, dir: -1 },
     ];
     placeFarmer(state, 2, 3, 'hoe', 1);
   },

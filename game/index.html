@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <title>Sunpatch Farm — a tiny farming game</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sunpatch Farm — till, plant, water and harvest four crops through four seasons, raise hens, and earn 500 coins for the Harvest Festival.">
 <style>
   html, body { margin: 0; padding: 0; background: #2e4a2f; height: 100%; }
-  body { display: flex; align-items: center; justify-content: center; }
-  #wrap { position: relative; width: 1280px; height: 720px; }
-  canvas { display: block; width: 1280px; height: 720px; border-radius: 6px;
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  /* The farm always fits the window whole: 16:9, never cropped. */
+  #wrap { position: relative; width: min(1280px, 100vw, 177.78vh); aspect-ratio: 16 / 9; }
+  canvas { display: block; width: 100%; height: 100%; border-radius: 6px;
            box-shadow: 0 8px 40px rgba(0,0,0,.45); background: #8fd4ff; cursor: pointer; }
 </style>
 </head>
 <body>
 <div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<noscript><p style="color:#fff;font-family:sans-serif">Sunpatch Farm needs JavaScript to grow.</p></noscript>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

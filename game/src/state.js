@@ -6,12 +6,12 @@ import { CROPS, CROP_ORDER, EGG_SELL, GOAL_COINS } from './crops.js';
 
 export const VIEW_W = 1280;
 export const VIEW_H = 720;
-export const TILE = 84;
-export const FIELD_X = 72;
-export const FIELD_Y = 116;
+export const TILE = 76;
+export const FIELD_X = 54;
+export const FIELD_Y = 106;
 export const FIELD_COLS = 8;
 export const FIELD_ROWS_BASE = 5;
-export const FIELD_ROWS_MAX = 7;
+export const FIELD_ROWS_MAX = 6;
 export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 export const DAYS_PER_SEASON = 8;
 export const MAX_CHICKENS = 3;
@@ -47,7 +47,7 @@ export function createState() {
       tx: null, ty: null, dir: 1, moving: false,
       swing: 0, bob: 0, pendingTile: null,
     },
-    chickens: [{ x: 980, y: 470, tx: null, ty: null, egg: false, wait: 2, dir: 1 }],
+    chickens: [{ x: 820, y: 535, tx: null, ty: null, egg: false, wait: 2, dir: 1 }],
     weather: 'sunny',
     shopOpen: false,
     helpOpen: true,
@@ -303,14 +303,14 @@ export function buyItem(state, item) {
     state.coins -= item.price;
     state.expanded = true;
     state.fieldRows = FIELD_ROWS_MAX;
-    return { ok: true, msg: 'Two new rows ploughed — more room to grow!', sound: 'coin' };
+    return { ok: true, msg: 'A new row ploughed — 8 more plots to grow in!', sound: 'coin' };
   }
   if (item.kind === 'chicken') {
     if (state.chickens.length >= MAX_CHICKENS) return { ok: false, msg: 'The yard is full of hens', sound: 'err' };
     if (state.coins < item.price) return { ok: false, msg: `Need ${item.price} coins for a hen`, sound: 'err' };
     state.coins -= item.price;
     state.chickens.push({
-      x: 900 + Math.random() * 240, y: 430 + Math.random() * 110,
+      x: 730 + Math.random() * 220, y: 505 + Math.random() * 65,
       tx: null, ty: null, egg: false, wait: 1 + Math.random() * 2, dir: 1,
     });
     return { ok: true, msg: 'A new hen joins the farm!', sound: 'coin' };

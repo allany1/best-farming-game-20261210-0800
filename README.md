@@ -10,7 +10,7 @@ My entry for the [best-farming-game-20261210-0800 bounty](https://make.fun/bount
 
 ## The game
 
-You are Pip, a farmer on a small valley farm. Till the grass, plant seeds, water them, and watch four crops — wheat, tomato, corn, pumpkin — grow through four visible stages. Harvest when ripe, sell at the Market, and spend the coins on more seeds, two extra field rows, or hens that lay eggs you can sell. Days roll by; every 8 days the season turns (Spring → Summer → Autumn → Winter) and the whole valley changes colour. Rainy nights water everything for free. Earn 500 coins and the valley throws a Harvest Festival.
+You are Pip, a farmer on a small valley farm — farmhouse, red barn and silo, a turning windmill, a cow and a pig in their pen, a duck pond, sunflowers along the fence, a scarecrow over the field, and Biscuit the dog at your heel. Till the grass, plant seeds, water them, and watch four crops — wheat, tomato, corn, pumpkin — grow through four visible stages. Harvest when ripe, sell at the Market, and spend the coins on more seeds, an extra field row, or hens that lay eggs you can sell. A daily quest on the noticeboard pays bonus coins. Days roll by; every 8 days the season turns (Spring → Summer → Autumn → Winter) and the whole valley changes with it — blossom and petals, deep summer green, falling autumn leaves, snow on the roofs and a frozen pond. Rainy nights water everything for free. Earn 500 coins and the valley throws a Harvest Festival, bunting, lanterns and balloons included.
 
 ## Controls
 
@@ -28,7 +28,7 @@ You are Pip, a farmer on a small valley farm. Till the grass, plant seeds, water
 
 ## Screenshots
 
-The four screenshots in `screenshots/` are real renders of the game running in a browser: the Summer cover (every growth stage on show at once), an Autumn harvest morning, the Market, and the first Spring.
+The four screenshots in `screenshots/` are real renders of the game running in a browser: the Summer Harvest Festival cover (every growth stage on show at once), an Autumn harvest morning, the Market in Spring, and deep Winter with snow on the roofs and the pond frozen over.
 
 ## Files
 

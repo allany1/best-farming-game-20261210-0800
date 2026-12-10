@@ -26,8 +26,8 @@ function updateChickens(dt) {
     if (ch.tx === null || ch.tx === undefined) {
       ch.wait -= dt;
       if (ch.wait <= 0) {
-        ch.tx = 840 + Math.random() * 360;
-        ch.ty = 400 + Math.random() * 160;
+        ch.tx = 716 + Math.random() * 240;
+        ch.ty = 508 + Math.random() * 62;
       }
       continue;
     }
@@ -55,12 +55,12 @@ function updateParticles(dt) {
   for (const t of state.toasts) t.t += dt;
   state.toasts = state.toasts.filter((t) => t.t < 3);
   if (state.banner) state.bannerT += dt;
-  // Harvest Festival confetti, once.
+  // Harvest Festival confetti, once — a proper shower over the whole farm.
   if (state.festival && !state._confettiDone) {
     state._confettiDone = true;
     playSound('festival');
-    const colors = ['#ffd94a', '#e26a8a', '#7ed957', '#5fb2e8', '#f07f13'];
-    for (let i = 0; i < 90; i++) {
+    const colors = ['#ffd94a', '#e26a8a', '#7ed957', '#5fb2e8', '#f07f13', '#b388ff'];
+    for (let i = 0; i < 130; i++) {
       state.parts.push({
         kind: 'puff', x: 200 + Math.random() * 880, y: 60 + Math.random() * 120,
         vx: (Math.random() - 0.5) * 30, vy: 40 + Math.random() * 60,
