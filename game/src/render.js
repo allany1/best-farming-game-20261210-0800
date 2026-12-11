@@ -1555,6 +1555,18 @@ function drawCrop(ctx, cropId, stage, cx, cy, state) {
   ctx.translate(-cx, -(cy + 16));
   drawCropArt(ctx, cropId, stage, cx, cy, state);
   ctx.restore();
+  // Winter: snow settled on the crop's shoulders and fruit, sparkle on top.
+  if (seasonOf(state.day) === 'Winter' && stage >= 1) {
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ellipse(ctx, cx - 13, cy - 16 - stage * 3, 13, 4.6);
+    ellipse(ctx, cx + 12, cy - 11 - stage * 3, 11, 4);
+    ellipse(ctx, cx, cy - 24 - stage * 4, 9, 3.6);
+    ctx.fillStyle = 'rgba(190,215,240,0.7)';
+    ellipse(ctx, cx + 4, cy - 6, 14, 3.4);
+    ctx.fillStyle = '#ffffff';
+    drawStar(ctx, cx - 8, cy - 26 - stage * 4, 3.2);
+    drawStar(ctx, cx + 16, cy - 18 - stage * 3, 2.6);
+  }
 }
 
 function drawCropArt(ctx, cropId, stage, cx, cy, state) {
@@ -1921,14 +1933,19 @@ export function drawField(ctx, state) {
       if (plot.crop) {
         drawCrop(ctx, plot.crop, plot.stage, cx, cy, state);
         if (plot.stage >= 3) {
-          ctx.strokeStyle = 'rgba(255,224,102,0.95)';
-          ctx.lineWidth = 3;
-          rr(ctx, x + 4, y + 4, TILE - 8, TILE - 8, 10);
-          ctx.stroke();
+          // Ripe glow: a warm halo breathing over the plot and fat sparkles,
+          // no hard frame — the crop itself should look ready to pick.
           const tw = 0.5 + 0.5 * Math.sin(state.time * 4 + col + row * 2);
-          ctx.fillStyle = `rgba(255,240,150,${0.5 + tw * 0.5})`;
-          for (const [dx, dy] of [[-26, -24], [26, -22], [0, 26]]) {
-            drawStar(ctx, cx + dx, cy + dy, 4.5 + tw * 2.2);
+          const halo = ctx.createRadialGradient(cx, cy - 6, 6, cx, cy - 6, TILE * 0.62);
+          halo.addColorStop(0, `rgba(255,226,120,${0.20 + tw * 0.14})`);
+          halo.addColorStop(0.65, `rgba(255,205,80,${0.08 + tw * 0.06})`);
+          halo.addColorStop(1, 'rgba(255,205,80,0)');
+          ctx.fillStyle = halo;
+          rr(ctx, x + 1, y + 1, TILE - 2, TILE - 2, 9);
+          ctx.fill();
+          ctx.fillStyle = `rgba(255,244,170,${0.55 + tw * 0.45})`;
+          for (const [dx, dy] of [[-27, -26], [27, -24], [0, 28], [-30, 12], [30, 14]]) {
+            drawStar(ctx, cx + dx, cy + dy, 5 + tw * 2.6);
           }
         }
       }
@@ -2114,7 +2131,7 @@ export function drawFarmer(ctx, state) {
   const x = f.x, y = f.y - bob;
   ctx.save();
   ctx.translate(x, y + 18);
-  ctx.scale(1.68, 1.68);
+  ctx.scale(1.98, 1.98);
   ctx.translate(-x, -(y + 18));
   shadow(ctx, f.x + 3, f.y + 18, 22, 6.5);
   // Legs in denim overalls with stitched seams and turned-up cuffs, worn
@@ -2361,7 +2378,51 @@ export function drawWorld(ctx, state) {
   for (const ch of state.chickens) drawChicken(ctx, ch, state);
   drawDog(ctx, state);
   drawFarmer(ctx, state);
-  if (state.festival) drawBunting(ctx, state);
+  if (state.festival) {
+    drawBunting(ctx, state);
+    // Hero title for the festival cover: a wooden ribbon sign hung across
+    // the sky, big carved letters, subtitle underneath.
+    const tx = 738, ty = 102;
+    ctx.strokeStyle = 'rgba(90,60,30,0.8)';
+    ctx.lineWidth = 2.4;
+    for (const sx of [-228, 228]) {
+      ctx.beginPath();
+      ctx.moveTo(tx + sx, ty - 40);
+      ctx.lineTo(tx + sx * 1.14, 56);
+      ctx.stroke();
+    }
+    shadow(ctx, tx, ty + 46, 242, 12);
+    ctx.fillStyle = vgrad(ctx, ty - 42, ty + 42, [[0, '#a9743f'], [0.5, '#8a5a33'], [1, '#6e4423']]);
+    rr(ctx, tx - 252, ty - 42, 504, 84, 14);
+    ctx.fill();
+    ctx.strokeStyle = '#54371a';
+    ctx.lineWidth = 3;
+    rr(ctx, tx - 252, ty - 42, 504, 84, 14);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,225,170,0.55)';
+    ctx.lineWidth = 1.6;
+    rr(ctx, tx - 244, ty - 35, 488, 70, 10);
+    ctx.stroke();
+    for (const nx of [-232, 232]) {
+      ctx.fillStyle = '#e8c87a';
+      circle(ctx, tx + nx, ty, 4.4);
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      circle(ctx, tx + nx - 1.4, ty - 1.6, 1.5);
+    }
+    ctx.textAlign = 'center';
+    ctx.font = '900 45px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = 'rgba(60,35,10,0.85)';
+    ctx.fillText('SUNPATCH FARM', tx + 2, ty + 5);
+    const titleGrad = ctx.createLinearGradient(0, ty - 34, 0, ty + 4);
+    titleGrad.addColorStop(0, '#fff6cf');
+    titleGrad.addColorStop(0.55, '#ffe066');
+    titleGrad.addColorStop(1, '#f5a623');
+    ctx.fillStyle = titleGrad;
+    ctx.fillText('SUNPATCH FARM', tx, ty + 2);
+    ctx.font = 'bold 19px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = '#fff3cf';
+    ctx.fillText('~ Harvest Festival ~', tx, ty + 30);
+  }
   // Painterly finish: sunlight falling from the upper right, a gentle warm
   // grade, softened corners, and tall foreground grass for depth of field.
   const sunwash = ctx.createRadialGradient(760, 70, 60, 760, 70, 980);

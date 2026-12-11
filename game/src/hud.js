@@ -469,6 +469,104 @@ function drawShop(ctx, state) {
   ctx.font = 'bold 16px sans-serif';
   ctx.textAlign = 'left'; // coinIcon leaves textAlign centred
   ctx.fillText(`${state.coins} coins`, panel.x + panel.w - 166, panel.y + 40);
+  // Market-stall dressing: a striped canvas awning scalloped over the panel
+  // top, paper lanterns swinging at the corners, produce crates at the feet
+  // of the stall — the shop reads as a place, not a dialog box.
+  const awY = panel.y - 30, awH = 44, awX = panel.x - 18, awW = panel.w + 36;
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  rr(ctx, awX + 4, awY + awH - 4, awW, 12, 6);
+  ctx.fill();
+  const stripes = 14, sw = awW / stripes;
+  for (let i = 0; i < stripes; i++) {
+    const sx = awX + i * sw;
+    ctx.fillStyle = i % 2 ? '#fdf3d8' : '#d94f3d';
+    ctx.beginPath();
+    ctx.moveTo(sx + 6, awY);
+    ctx.lineTo(sx + sw - 6, awY);
+    ctx.lineTo(sx + sw, awY + awH - 8);
+    ctx.arc(sx + sw / 2, awY + awH - 8, sw / 2, 0, Math.PI);
+    ctx.lineTo(sx, awY + awH - 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = i % 2 ? 'rgba(190,150,90,0.35)' : 'rgba(130,30,20,0.35)';
+    ctx.fillRect(sx + sw - 5, awY + 4, 4, awH - 14);
+  }
+  ctx.strokeStyle = 'rgba(110,60,30,0.6)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(awX + 4, awY + 1);
+  ctx.lineTo(awX + awW - 4, awY + 1);
+  ctx.stroke();
+  for (const [lx, lc] of [[awX + 26, '#f5a623'], [awX + awW - 26, '#e8604a']]) {
+    ctx.strokeStyle = 'rgba(80,50,25,0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lx, awY + awH - 6);
+    ctx.lineTo(lx, awY + awH + 12);
+    ctx.stroke();
+    const glow = ctx.createRadialGradient(lx, awY + awH + 26, 3, lx, awY + awH + 26, 30);
+    glow.addColorStop(0, 'rgba(255,214,120,0.55)');
+    glow.addColorStop(1, 'rgba(255,214,120,0)');
+    ctx.fillStyle = glow;
+    circle(ctx, lx, awY + awH + 26, 30);
+    ctx.fillStyle = lc;
+    ctx.beginPath();
+    ctx.ellipse(lx, awY + awH + 26, 13, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(140,60,25,0.55)';
+    ctx.lineWidth = 1.3;
+    for (const rib of [-7, 0, 7]) {
+      ctx.beginPath();
+      ctx.ellipse(lx, awY + awH + 26, Math.abs(rib) + 2.5, 15, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#ffe9a8';
+    ctx.fillRect(lx - 5, awY + awH + 9, 10, 4);
+    ctx.fillRect(lx - 5, awY + awH + 39, 10, 4);
+  }
+  for (const [cx0, flip] of [[panel.x - 64, 1], [panel.x + panel.w + 8, -1]]) {
+    const cy0 = panel.y + panel.h - 58;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(cx0 + 28, cy0 + 58, 34, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = vgrad(ctx, cy0, cy0 + 56, [[0, '#b98d5a'], [1, '#8a6a42']]);
+    rr(ctx, cx0, cy0, 56, 56, 5);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(90,60,30,0.7)';
+    ctx.lineWidth = 2;
+    for (const py of [cy0 + 14, cy0 + 28, cy0 + 42]) {
+      ctx.beginPath(); ctx.moveTo(cx0 + 3, py); ctx.lineTo(cx0 + 53, py); ctx.stroke();
+    }
+    ctx.strokeRect(cx0 + 2, cy0 + 2, 52, 52);
+    // Produce heaped in the crate: pumpkins one side, apples the other.
+    if (flip > 0) {
+      for (const [px, py, pr] of [[16, -4, 13], [38, -6, 15], [27, -16, 12]]) {
+        ctx.fillStyle = '#f07f13';
+        circle(ctx, cx0 + px, cy0 + py, pr);
+        ctx.strokeStyle = 'rgba(170,80,10,0.6)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(cx0 + px, cy0 + py, pr * 0.45, pr, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#4c7a2e';
+        ctx.fillRect(cx0 + px - 2, cy0 + py - pr - 4, 4, 6);
+      }
+    } else {
+      for (const [px, py] of [[14, -3], [30, -8], [44, -3], [22, -14], [38, -15]]) {
+        ctx.fillStyle = '#e23b2e';
+        circle(ctx, cx0 + px, cy0 + py, 9);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        circle(ctx, cx0 + px - 3, cy0 + py - 3, 2.4);
+        ctx.strokeStyle = '#6e4423';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx0 + px, cy0 + py - 8);
+        ctx.lineTo(cx0 + px + 2, cy0 + py - 13);
+        ctx.stroke();
+      }
+    }
+  }
 
   for (const r of items) {
     const it = r.item;
