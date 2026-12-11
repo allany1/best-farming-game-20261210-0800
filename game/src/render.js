@@ -1551,7 +1551,7 @@ function drawCrop(ctx, cropId, stage, cx, cy, state) {
   shadow(ctx, cx + 7, cy + 19, stage === 0 ? 20 : 30, 6.5);
   ctx.save();
   ctx.translate(cx, cy + 16);
-  ctx.scale(1.18, 1.18);
+  ctx.scale(1.42, 1.42);
   ctx.translate(-cx, -(cy + 16));
   drawCropArt(ctx, cropId, stage, cx, cy, state);
   ctx.restore();
@@ -2422,6 +2422,26 @@ export function drawWorld(ctx, state) {
     ctx.font = 'bold 19px "Trebuchet MS", sans-serif';
     ctx.fillStyle = '#fff3cf';
     ctx.fillText('~ Harvest Festival ~', tx, ty + 30);
+    // Confetti drifting over the whole farm and a warm glow behind the sign.
+    const signGlow = ctx.createRadialGradient(tx, ty, 40, tx, ty, 340);
+    signGlow.addColorStop(0, 'rgba(255,205,110,0.35)');
+    signGlow.addColorStop(1, 'rgba(255,205,110,0)');
+    ctx.fillStyle = signGlow;
+    ctx.fillRect(tx - 340, 56, 680, 300);
+    for (let i = 0; i < 130; i++) {
+      const cxp = hash(i * 3.7 + 11) * VIEW_W;
+      const fall = (hash(i * 7.9) * 560 + state.time * (14 + hash(i) * 22)) % 560;
+      const cyp = 62 + fall;
+      const rot = hash(i * 5.3) * Math.PI + state.time * (0.6 + hash(i * 2.1));
+      ctx.save();
+      ctx.translate(cxp + Math.sin(state.time * 1.4 + i) * 7, cyp);
+      ctx.rotate(rot);
+      ctx.fillStyle = FLOWER_COLORS[i % FLOWER_COLORS.length];
+      ctx.globalAlpha = 0.88;
+      ctx.fillRect(-4.5, -2.2, 9, 4.4);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
   }
   // Painterly finish: sunlight falling from the upper right, a gentle warm
   // grade, softened corners, and tall foreground grass for depth of field.
@@ -2431,11 +2451,52 @@ export function drawWorld(ctx, state) {
   sunwash.addColorStop(1, 'rgba(90,60,30,0.10)');
   ctx.fillStyle = sunwash;
   ctx.fillRect(0, 56, VIEW_W, 544);
-  const vig = ctx.createRadialGradient(640, 340, 420, 640, 340, 860);
+  // Golden-hour grade: warm overlay lifts saturation and ties the palette
+  // together; the festival gets a deeper sunset wash.
+  ctx.save();
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = state.festival ? 'rgba(255,150,60,0.34)' : 'rgba(255,170,80,0.20)';
+  ctx.fillRect(0, 56, VIEW_W, 544);
+  ctx.globalCompositeOperation = 'soft-light';
+  ctx.fillStyle = 'rgba(255,120,40,0.35)';
+  ctx.fillRect(0, 56, VIEW_W, 544);
+  ctx.restore();
+  const vig = ctx.createRadialGradient(640, 340, 380, 640, 340, 840);
   vig.addColorStop(0, 'rgba(40,30,15,0)');
-  vig.addColorStop(1, 'rgba(40,30,15,0.20)');
+  vig.addColorStop(1, 'rgba(40,26,10,0.30)');
   ctx.fillStyle = vig;
   ctx.fillRect(0, 56, VIEW_W, 544);
+  // Foreground framing: big soft leaves and sunflowers in the bottom
+  // corners, slightly out of focus, so the farm sits inside a picture.
+  const cornerLeaf = (x, y, s, flip, color) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(flip * s, s);
+    ctx.fillStyle = color;
+    for (const [ang, len] of [[-0.5, 92], [-0.15, 118], [0.25, 96], [0.6, 74]]) {
+      ctx.save();
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(len * 0.45, -len * 0.30, len, 0);
+      ctx.quadraticCurveTo(len * 0.45, len * 0.22, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  };
+  const leafTone = season === 'Winter' ? 'rgba(120,160,150,0.85)'
+    : season === 'Autumn' ? 'rgba(150,90,35,0.88)' : 'rgba(38,105,42,0.88)';
+  cornerLeaf(-14, 612, 1.15, 1, leafTone);
+  cornerLeaf(1294, 612, 1.15, -1, leafTone);
+  cornerLeaf(-30, 560, 0.8, 1, leafTone);
+  cornerLeaf(1310, 560, 0.8, -1, leafTone);
+  if (season !== 'Winter') {
+    drawSunflower(ctx, 34, 596, 1.5, season);
+    drawSunflower(ctx, 1246, 596, 1.5, season);
+    drawSunflower(ctx, 86, 606, 1.05, season);
+    drawSunflower(ctx, 1194, 606, 1.05, season);
+  }
   if (season !== 'Winter') {
     for (let i = 0; i < 90; i++) {
       const gx = hash(i * 9.3 + 2) * 1280;

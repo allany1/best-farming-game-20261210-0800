@@ -57,7 +57,7 @@ const PRESETS = {
       { x: 880, y: 562, tx: null, ty: null, egg: true, wait: 3, dir: -1 },
       { x: 820, y: 522, tx: null, ty: null, egg: false, wait: 4, dir: 1 },
     ];
-    placeFarmer(state, 3, 1, 'sickle', 1);
+    placeFarmer(state, 3, 3, 'sickle', 1);
     state.farmer.swing = 0.9;
     // Gold sparkles hanging over the ripest plots, caught mid-harvest.
     for (const [c, r] of [[1, 0], [5, 0], [2, 1], [6, 2], [4, 3], [1, 4]]) {
